@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ maqola.sarlavha }}</title>
+</head>
+<body>
+    <a href="{% url 'royxat' %}">&laquo; Ro'yxatga qaytish</a>
+
+    <h1>{{ maqola.sarlavha }}</h1>
+    <p><strong>Muallif:</strong> {{ maqola.muallif }}</p>
+    <p><strong>Sana:</strong> {{ maqola.sana|date:"d.m.Y H:i" }}</p>
+    <p><strong>Ko'rishlar soni:</strong> {{ maqola.korishlar }}</p>
+
+    <hr>
+    <p>{{ maqola.matn|linebreaks }}</p>
+    <hr>
+
+    <p>
+        Holati:
+        {% if maqola.chop_etilgan %}
+            Chop etilgan
+        {% else %}
+            Chop etilmagan
+        {% endif %}
+    </p>
+</body>
+</html>

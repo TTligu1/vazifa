@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ sarlavha }}</title>
+</head>
+<body>
+    <h1>{{ sarlavha }}</h1>
+    <p>Jami chop etilgan maqolalar: {{ jami }}</p>
+
+    <!-- Bonus: qidiruv formasi -->
+    <form method="get" action="{% url 'royxat' %}">
+        <input type="text" name="q" placeholder="Sarlavha bo'yicha qidirish..." value="{{ request.GET.q }}">
+        <button type="submit">Qidirish</button>
+    </form>
+
+    <hr>
+
+    {% if maqolalar %}
+        <ul>
+            {% for maqola in maqolalar %}
+                <li>
+                    <a href="{% url 'detail' maqola.pk %}">{{ maqola.sarlavha }}</a>
+                    — {{ maqola.muallif }} ({{ maqola.sana|date:"d.m.Y H:i" }})
+                    — Ko'rishlar: {{ maqola.korishlar }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Hozircha chop etilgan maqolalar yo'q.</p>
+    {% endif %}
+
+    <!-- Bonus: sahifalash -->
+    {% if is_paginated %}
+        <div>
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">&laquo; Oldingi</a>
+            {% endif %}
+
+            <span>Sahifa {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">Keyingi &raquo;</a>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    <hr>
+    <a href="{% url 'about' %}">Biz haqimizda</a>
+</body>
+</html>
